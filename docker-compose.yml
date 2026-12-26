@@ -1,0 +1,7 @@
+services:
+  retail-erp-api:
+    build: .
+    container_name: retail-erp-churn-conformal-api
+    ports:
+      - "8000:8000"
+    restart: unless-stopped

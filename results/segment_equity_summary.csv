@@ -1,0 +1,5 @@
+tier,test_accounts,churn_pct,roc_auc,raw_fpr_pct,raw_tpr_pct,mit_fpr_pct,mit_tpr_pct,equal_fpr_threshold
+Q1_Micro,719,73.85,0.5213,99.47,100.0,64.89,63.65,0.8102
+Q2_Small,755,65.96,0.598,97.67,98.59,49.03,61.85,0.7412
+Q3_Mid,882,55.67,0.618,75.19,86.76,55.75,73.93,0.5808
+Q4_VIP,1257,30.63,0.753,23.28,52.99,50.11,87.53,0.2217

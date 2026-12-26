@@ -1,0 +1,1036 @@
+{
+  "platform": "retail-erp-churn-conformal-ops-platform",
+  "version": "1.0.0",
+  "author": "Alejandro Montejo de Luna",
+  "dataset_name": "UCI #352 Online Retail",
+  "dataset_doi": "10.24432/C5BW33",
+  "synthetic_rows": 0,
+  "elapsed_seconds": 37.85,
+  "dataset": {
+    "dataset_name": "UCI #352 Online Retail",
+    "dataset_doi": "10.24432/C5BW33",
+    "bronze_raw_lines": 541909,
+    "min_date": "2010-12-01",
+    "max_date": "2011-12-09",
+    "countries_count": 38,
+    "csv_sha256": "a2f79bbdd4463df6db8a3f5a50b9c980ae8f645a370bf5e2c0d6097f9e817b05",
+    "csv_bytes": 45038760,
+    "quarantine_counts": {
+      "EXACT_DUPLICATE": 5225,
+      "MISSING_CUSTOMER_ID": 135080,
+      "NON_POSITIVE_PRICE_OR_ADJ": 33,
+      "NON_PRODUCT_SKU": 1915
+    },
+    "quarantine_total_rows": 142253,
+    "quarantine_abs_gbp": {
+      "EXACT_DUPLICATE": 26851.63,
+      "MISSING_CUSTOMER_ID": 2062871.16,
+      "NON_POSITIVE_PRICE_OR_ADJ": 0.0,
+      "NON_PRODUCT_SKU": 286920.01
+    },
+    "credit_notes_rows": 8506,
+    "credit_notes_gbp": -471750.71,
+    "clean_sales_rows": 391150,
+    "clean_unique_customers": 4334,
+    "clean_unique_invoices": 18402,
+    "raw_gross_positive_gbp": 10666684.54,
+    "raw_net_all_gbp": 9747747.93,
+    "clean_gross_gbp": 8737227.64,
+    "clean_net_gbp": 8265476.93,
+    "gross_vs_clean_net_gap_pct": 22.51,
+    "tier_cutoffs_gbp": [
+      222.45,
+      421.62,
+      936.83
+    ],
+    "rev_rate_60d_p95_cap_gbp": 1627.0,
+    "top_countries": [
+      {
+        "country": "United Kingdom",
+        "customers": 3916,
+        "gross_gbp": 7242855.32
+      },
+      {
+        "country": "Netherlands",
+        "customers": 9,
+        "gross_gbp": 283889.34
+      },
+      {
+        "country": "EIRE",
+        "customers": 3,
+        "gross_gbp": 257013.12
+      },
+      {
+        "country": "Germany",
+        "customers": 94,
+        "gross_gbp": 205381.15
+      },
+      {
+        "country": "France",
+        "customers": 87,
+        "gross_gbp": 183801.94
+      },
+      {
+        "country": "Australia",
+        "customers": 9,
+        "gross_gbp": 138103.81
+      },
+      {
+        "country": "Spain",
+        "customers": 30,
+        "gross_gbp": 55706.56
+      },
+      {
+        "country": "Switzerland",
+        "customers": 21,
+        "gross_gbp": 52441.95
+      }
+    ],
+    "feature_names": [
+      "recency_days",
+      "tenure_days",
+      "invoice_count",
+      "monetary_net_gbp",
+      "monetary_gross_gbp",
+      "avg_order_value",
+      "max_order_value",
+      "total_units",
+      "unique_skus",
+      "avg_basket_skus",
+      "avg_unit_price",
+      "orders_last_30d",
+      "orders_last_60d",
+      "spend_last_60d_ratio",
+      "mean_interpurchase_days",
+      "cancel_invoice_count",
+      "cancel_value_ratio",
+      "is_international"
+    ],
+    "snapshots": {
+      "train_1": {
+        "rows": 2132,
+        "repurchase_pos": 950,
+        "repurchase_pct": 44.56,
+        "churn_pct": 55.44,
+        "uk_rows": 1930,
+        "intl_rows": 202,
+        "cutoff_ts": "2011-04-01 00:00:00",
+        "outcome_end_ts": "2011-05-31 00:00:00"
+      },
+      "train_2": {
+        "rows": 2716,
+        "repurchase_pos": 1133,
+        "repurchase_pct": 41.72,
+        "churn_pct": 58.28,
+        "uk_rows": 2463,
+        "intl_rows": 253,
+        "cutoff_ts": "2011-06-01 00:00:00",
+        "outcome_end_ts": "2011-07-31 00:00:00"
+      },
+      "cal": {
+        "rows": 3145,
+        "repurchase_pos": 1283,
+        "repurchase_pct": 40.79,
+        "churn_pct": 59.21,
+        "uk_rows": 2845,
+        "intl_rows": 300,
+        "cutoff_ts": "2011-08-01 00:00:00",
+        "outcome_end_ts": "2011-09-30 00:00:00"
+      },
+      "test": {
+        "rows": 3613,
+        "repurchase_pos": 1708,
+        "repurchase_pct": 47.27,
+        "churn_pct": 52.73,
+        "uk_rows": 3262,
+        "intl_rows": 351,
+        "cutoff_ts": "2011-10-01 00:00:00",
+        "outcome_end_ts": "2011-11-30 00:00:00"
+      }
+    }
+  },
+  "sql_assertions": [
+    {
+      "name": "bronze_raw_lines_541909",
+      "value": 541909,
+      "passed": true
+    },
+    {
+      "name": "date_span_2010_12_to_2011_12",
+      "value": "2010-12-01 -> 2011-12-09",
+      "passed": true
+    },
+    {
+      "name": "missing_customer_id_quarantined",
+      "value": 135080,
+      "passed": true
+    },
+    {
+      "name": "exact_duplicates_quarantined",
+      "value": 5225,
+      "passed": true
+    },
+    {
+      "name": "non_product_skus_quarantined",
+      "value": 1915,
+      "passed": true
+    },
+    {
+      "name": "credit_notes_isolated_gt_8000",
+      "value": 8506,
+      "passed": true
+    },
+    {
+      "name": "zero_temporal_leakage_in_gold",
+      "value": 0,
+      "passed": true
+    },
+    {
+      "name": "zero_right_censoring_test_window",
+      "value": "end=2011-11-30 <= 2011-12-09 (38 countries)",
+      "passed": true
+    }
+  ],
+  "benchmark": {
+    "models": {
+      "recency_only_baseline": {
+        "roc_auc": 0.6725,
+        "pr_auc": 0.5996,
+        "brier": 0.2363,
+        "ece": 0.083,
+        "tpr": 0.3115,
+        "fpr": 0.1643,
+        "precision": 0.6296,
+        "f1": 0.4168,
+        "tp": 532,
+        "fp": 313,
+        "fn": 1176,
+        "tn": 1592
+      },
+      "classic_rfm_3feat_irls": {
+        "roc_auc": 0.7338,
+        "pr_auc": 0.7415,
+        "brier": 0.207,
+        "ece": 0.0475,
+        "tpr": 0.5293,
+        "fpr": 0.1869,
+        "precision": 0.7175,
+        "f1": 0.6092,
+        "tp": 904,
+        "fp": 356,
+        "fn": 804,
+        "tn": 1549
+      },
+      "causal_erp_18feat_irls": {
+        "roc_auc": 0.7431,
+        "pr_auc": 0.7515,
+        "brier": 0.2042,
+        "ece": 0.0568,
+        "tpr": 0.5129,
+        "fpr": 0.1564,
+        "precision": 0.7462,
+        "f1": 0.6079,
+        "tp": 876,
+        "fp": 298,
+        "fn": 832,
+        "tn": 1607
+      },
+      "causal_erp_18feat_gbt_raw": {
+        "roc_auc": 0.7346,
+        "pr_auc": 0.7453,
+        "brier": 0.2055,
+        "ece": 0.0379,
+        "tpr": 0.5082,
+        "fpr": 0.1706,
+        "precision": 0.7276,
+        "f1": 0.5984,
+        "tp": 868,
+        "fp": 325,
+        "fn": 840,
+        "tn": 1580
+      },
+      "causal_erp_18feat_gbt_platt": {
+        "roc_auc": 0.7346,
+        "pr_auc": 0.7453,
+        "brier": 0.208,
+        "ece": 0.059,
+        "tpr": 0.4526,
+        "fpr": 0.1328,
+        "precision": 0.7534,
+        "f1": 0.5655,
+        "tp": 773,
+        "fp": 253,
+        "fn": 935,
+        "tn": 1652
+      },
+      "causal_erp_18feat_gbt_pava": {
+        "roc_auc": 0.733,
+        "pr_auc": 0.7448,
+        "brier": 0.2091,
+        "ece": 0.0605,
+        "tpr": 0.4438,
+        "fpr": 0.1291,
+        "precision": 0.755,
+        "f1": 0.559,
+        "tp": 758,
+        "fp": 246,
+        "fn": 950,
+        "tn": 1659
+      },
+      "full_table_rfm_leak_trap": {
+        "roc_auc": 0.8482,
+        "pr_auc": 0.822,
+        "brier": 0.1793,
+        "ece": 0.1239,
+        "tpr": 0.5556,
+        "fpr": 0.1265,
+        "precision": 0.7975,
+        "f1": 0.6549,
+        "tp": 949,
+        "fp": 241,
+        "fn": 759,
+        "tn": 1664
+      }
+    },
+    "leakage_audit": {
+      "clean_rfm_roc": 0.7338,
+      "clean_rfm_pr": 0.7415,
+      "leaky_rfm_roc": 0.8482,
+      "leaky_rfm_pr": 0.822,
+      "roc_mirage_delta": 0.1144,
+      "pr_mirage_delta": 0.0805
+    },
+    "backtest_3period": {
+      "periods": [
+        {
+          "period": "P1_JunJul",
+          "train_rows": 2132,
+          "test_rows": 2716,
+          "test_repurchase_pct": 41.72,
+          "irls_roc": 0.7455,
+          "irls_pr": 0.7167,
+          "gbt_roc": 0.744,
+          "gbt_pr": 0.7159
+        },
+        {
+          "period": "P2_AugSep",
+          "train_rows": 4848,
+          "test_rows": 3145,
+          "test_repurchase_pct": 40.79,
+          "irls_roc": 0.7623,
+          "irls_pr": 0.7208,
+          "gbt_roc": 0.7617,
+          "gbt_pr": 0.7182
+        },
+        {
+          "period": "P3_OctNov_Q4",
+          "train_rows": 7993,
+          "test_rows": 3613,
+          "test_repurchase_pct": 47.27,
+          "irls_roc": 0.7424,
+          "irls_pr": 0.7502,
+          "gbt_roc": 0.74,
+          "gbt_pr": 0.7468
+        }
+      ],
+      "irls_roc_mean": 0.7501,
+      "irls_roc_std": 0.0087,
+      "gbt_roc_mean": 0.7486,
+      "gbt_roc_std": 0.0094,
+      "irls_pr_mean": 0.7292,
+      "gbt_pr_mean": 0.727
+    },
+    "calibration_curves": {
+      "raw": [
+        {
+          "mean_pred": 0.1809,
+          "empirical_rate": 0.25,
+          "count": 432
+        },
+        {
+          "mean_pred": 0.2439,
+          "empirical_rate": 0.2714,
+          "count": 851
+        },
+        {
+          "mean_pred": 0.3496,
+          "empirical_rate": 0.4087,
+          "count": 624
+        },
+        {
+          "mean_pred": 0.4462,
+          "empirical_rate": 0.4795,
+          "count": 513
+        },
+        {
+          "mean_pred": 0.5474,
+          "empirical_rate": 0.5536,
+          "count": 336
+        },
+        {
+          "mean_pred": 0.6489,
+          "empirical_rate": 0.6319,
+          "count": 182
+        },
+        {
+          "mean_pred": 0.7497,
+          "empirical_rate": 0.6644,
+          "count": 149
+        },
+        {
+          "mean_pred": 0.8536,
+          "empirical_rate": 0.8261,
+          "count": 276
+        },
+        {
+          "mean_pred": 0.9435,
+          "empirical_rate": 0.96,
+          "count": 250
+        }
+      ],
+      "platt": [
+        {
+          "mean_pred": 0.172,
+          "empirical_rate": 0.2543,
+          "count": 700
+        },
+        {
+          "mean_pred": 0.2448,
+          "empirical_rate": 0.3108,
+          "count": 785
+        },
+        {
+          "mean_pred": 0.3469,
+          "empirical_rate": 0.4203,
+          "count": 671
+        },
+        {
+          "mean_pred": 0.4456,
+          "empirical_rate": 0.536,
+          "count": 431
+        },
+        {
+          "mean_pred": 0.5409,
+          "empirical_rate": 0.5529,
+          "count": 255
+        },
+        {
+          "mean_pred": 0.6455,
+          "empirical_rate": 0.6562,
+          "count": 160
+        },
+        {
+          "mean_pred": 0.7554,
+          "empirical_rate": 0.7425,
+          "count": 167
+        },
+        {
+          "mean_pred": 0.8469,
+          "empirical_rate": 0.8468,
+          "count": 235
+        },
+        {
+          "mean_pred": 0.9347,
+          "empirical_rate": 0.9761,
+          "count": 209
+        }
+      ],
+      "pava": [
+        {
+          "mean_pred": 0.0477,
+          "empirical_rate": 0.186,
+          "count": 43
+        },
+        {
+          "mean_pred": 0.1444,
+          "empirical_rate": 0.2627,
+          "count": 552
+        },
+        {
+          "mean_pred": 0.2436,
+          "empirical_rate": 0.3039,
+          "count": 905
+        },
+        {
+          "mean_pred": 0.341,
+          "empirical_rate": 0.4115,
+          "count": 520
+        },
+        {
+          "mean_pred": 0.4506,
+          "empirical_rate": 0.5229,
+          "count": 589
+        },
+        {
+          "mean_pred": 0.5485,
+          "empirical_rate": 0.5294,
+          "count": 170
+        },
+        {
+          "mean_pred": 0.6227,
+          "empirical_rate": 0.6408,
+          "count": 245
+        },
+        {
+          "mean_pred": 0.7522,
+          "empirical_rate": 0.7522,
+          "count": 113
+        },
+        {
+          "mean_pred": 0.8237,
+          "empirical_rate": 0.8217,
+          "count": 230
+        },
+        {
+          "mean_pred": 0.9419,
+          "empirical_rate": 0.9634,
+          "count": 246
+        }
+      ]
+    },
+    "conformal": {
+      "marginal": {
+        "alpha": 0.1,
+        "target_coverage": 0.9,
+        "mondrian": false,
+        "q0": 0.7252,
+        "q1": 0.7252,
+        "marginal_coverage": 0.8804,
+        "coverage_y0": 0.9617,
+        "coverage_y1": 0.7898,
+        "abstain_hitl_pct": 47.36,
+        "empty_set_pct": 0.0
+      },
+      "mondrian": {
+        "alpha": 0.1,
+        "target_coverage": 0.9,
+        "mondrian": true,
+        "q0": 0.5358,
+        "q1": 0.7875,
+        "marginal_coverage": 0.8876,
+        "coverage_y0": 0.8966,
+        "coverage_y1": 0.8776,
+        "abstain_hitl_pct": 52.01,
+        "empty_set_pct": 0.0
+      },
+      "by_spend_tier": {
+        "Q1_Micro": {
+          "alpha": 0.1,
+          "target_coverage": 0.9,
+          "mondrian": true,
+          "q0": 0.5358,
+          "q1": 0.7875,
+          "marginal_coverage": 0.7886,
+          "coverage_y0": 1.0,
+          "coverage_y1": 0.1915,
+          "abstain_hitl_pct": 19.89,
+          "empty_set_pct": 0.0
+        },
+        "Q2_Small": {
+          "alpha": 0.1,
+          "target_coverage": 0.9,
+          "mondrian": true,
+          "q0": 0.5358,
+          "q1": 0.7875,
+          "marginal_coverage": 0.9245,
+          "coverage_y0": 0.992,
+          "coverage_y1": 0.7938,
+          "abstain_hitl_pct": 69.14,
+          "empty_set_pct": 0.0
+        },
+        "Q3_Mid": {
+          "alpha": 0.1,
+          "target_coverage": 0.9,
+          "mondrian": true,
+          "q0": 0.5358,
+          "q1": 0.7875,
+          "marginal_coverage": 0.9501,
+          "coverage_y0": 0.9185,
+          "coverage_y1": 0.9898,
+          "abstain_hitl_pct": 84.35,
+          "empty_set_pct": 0.0
+        },
+        "Q4_VIP": {
+          "alpha": 0.1,
+          "target_coverage": 0.9,
+          "mondrian": true,
+          "q0": 0.5358,
+          "q1": 0.7875,
+          "marginal_coverage": 0.8783,
+          "coverage_y0": 0.6026,
+          "coverage_y1": 1.0,
+          "abstain_hitl_pct": 37.39,
+          "empty_set_pct": 0.0
+        }
+      }
+    },
+    "domain_shift_intl": {
+      "uk_test_rows": 3262,
+      "intl_cal_rows": 300,
+      "intl_test_rows": 351,
+      "uk_repurchase_pct": 47.39,
+      "intl_repurchase_pct": 46.15,
+      "uk_in_domain": {
+        "roc_auc": 0.7313,
+        "pr_auc": 0.7418,
+        "brier": 0.2095,
+        "ece": 0.0611,
+        "tpr": 0.4631,
+        "fpr": 0.1399,
+        "precision": 0.749,
+        "f1": 0.5723,
+        "tp": 716,
+        "fp": 240,
+        "fn": 830,
+        "tn": 1476
+      },
+      "intl_raw": {
+        "roc_auc": 0.7839,
+        "pr_auc": 0.7932,
+        "brier": 0.1857,
+        "ece": 0.0335,
+        "tpr": 0.5679,
+        "fpr": 0.1429,
+        "precision": 0.7731,
+        "f1": 0.6548,
+        "tp": 92,
+        "fp": 27,
+        "fn": 70,
+        "tn": 162
+      },
+      "intl_platt": {
+        "roc_auc": 0.7839,
+        "pr_auc": 0.7932,
+        "brier": 0.1862,
+        "ece": 0.0341,
+        "tpr": 0.5494,
+        "fpr": 0.1323,
+        "precision": 0.7807,
+        "f1": 0.6449,
+        "tp": 89,
+        "fp": 25,
+        "fn": 73,
+        "tn": 164
+      },
+      "intl_platt_ece_reduction_pct": -1.8
+    }
+  },
+  "economics": {
+    "disclaimer": "Los ingresos por cliente proceden de facturación real UCI #352 (limitada al P95 de train). El coste de campaña (£15/cuenta), triaje HITL (£5/cuenta) y tasa de rescate (20%) son parámetros ilustrativos para docencia y simulación de negocio.",
+    "assumptions": {
+      "outreach_cost_gbp": 15.0,
+      "hitl_triage_cost_gbp": 5.0,
+      "save_rate_churners": 0.2,
+      "capacity_pct": 20,
+      "test_accounts": 3613,
+      "test_churners": 1905,
+      "capacity_accounts": 723
+    },
+    "policies": {
+      "no_outreach": {
+        "targeted_accounts": 0,
+        "targeted_pct": 0.0,
+        "true_churners_reached": 0,
+        "churner_precision_pct": 0.0,
+        "hitl_screened": 0,
+        "saved_revenue_gbp": 0.0,
+        "campaign_cost_gbp": 0.0,
+        "net_profit_gbp": 0.0,
+        "roi_pct": 0.0
+      },
+      "naive_recency_gt60d": {
+        "targeted_accounts": 723,
+        "targeted_pct": 20.01,
+        "true_churners_reached": 545,
+        "churner_precision_pct": 75.38,
+        "hitl_screened": 0,
+        "saved_revenue_gbp": 10383.3,
+        "campaign_cost_gbp": 10845.0,
+        "net_profit_gbp": -461.7,
+        "roi_pct": -4.3
+      },
+      "highest_churn_prob": {
+        "targeted_accounts": 723,
+        "targeted_pct": 20.01,
+        "true_churners_reached": 537,
+        "churner_precision_pct": 74.27,
+        "hitl_screened": 0,
+        "saved_revenue_gbp": 6453.15,
+        "campaign_cost_gbp": 10845.0,
+        "net_profit_gbp": -4391.85,
+        "roi_pct": -40.5
+      },
+      "clv_ev_irls": {
+        "targeted_accounts": 723,
+        "targeted_pct": 20.01,
+        "true_churners_reached": 378,
+        "churner_precision_pct": 52.28,
+        "hitl_screened": 0,
+        "saved_revenue_gbp": 50950.74,
+        "campaign_cost_gbp": 10845.0,
+        "net_profit_gbp": 40105.74,
+        "roi_pct": 369.8
+      },
+      "clv_ev_gbt": {
+        "targeted_accounts": 723,
+        "targeted_pct": 20.01,
+        "true_churners_reached": 365,
+        "churner_precision_pct": 50.48,
+        "hitl_screened": 0,
+        "saved_revenue_gbp": 49447.44,
+        "campaign_cost_gbp": 10845.0,
+        "net_profit_gbp": 38602.44,
+        "roi_pct": 355.9
+      },
+      "mondrian_hitl_triage": {
+        "targeted_accounts": 723,
+        "targeted_pct": 20.01,
+        "true_churners_reached": 467,
+        "churner_precision_pct": 64.59,
+        "hitl_screened": 361,
+        "saved_revenue_gbp": 57276.87,
+        "campaign_cost_gbp": 12650.0,
+        "net_profit_gbp": 44626.87,
+        "roi_pct": 352.8
+      }
+    },
+    "capacity_sweep": [
+      {
+        "capacity_pct": 5,
+        "ev_gbt_net_gbp": 18163.57,
+        "churn_only_net_gbp": -1604.57
+      },
+      {
+        "capacity_pct": 10,
+        "ev_gbt_net_gbp": 27677.29,
+        "churn_only_net_gbp": -3204.71
+      },
+      {
+        "capacity_pct": 15,
+        "ev_gbt_net_gbp": 33765.09,
+        "churn_only_net_gbp": -3963.46
+      },
+      {
+        "capacity_pct": 20,
+        "ev_gbt_net_gbp": 38602.44,
+        "churn_only_net_gbp": -4391.85
+      },
+      {
+        "capacity_pct": 25,
+        "ev_gbt_net_gbp": 43562.18,
+        "churn_only_net_gbp": -4177.98
+      },
+      {
+        "capacity_pct": 30,
+        "ev_gbt_net_gbp": 46584.93,
+        "churn_only_net_gbp": -2631.5
+      },
+      {
+        "capacity_pct": 40,
+        "ev_gbt_net_gbp": 51407.24,
+        "churn_only_net_gbp": 3157.62
+      },
+      {
+        "capacity_pct": 50,
+        "ev_gbt_net_gbp": 52384.82,
+        "churn_only_net_gbp": 12019.26
+      }
+    ]
+  },
+  "equity": {
+    "alert_threshold": 0.5,
+    "target_cal_fpr_pct": 50.19,
+    "raw_delta_fpr_pp": 76.19,
+    "raw_delta_tpr_pp": 47.01,
+    "raw_verdict": "FAIL",
+    "mit_delta_fpr_pp": 15.87,
+    "mit_delta_tpr_pp": 25.69,
+    "mit_verdict": "FAIL",
+    "by_spend_tier": [
+      {
+        "tier": "Q1_Micro",
+        "test_accounts": 719,
+        "churn_pct": 73.85,
+        "roc_auc": 0.5213,
+        "raw_fpr_pct": 99.47,
+        "raw_tpr_pct": 100.0,
+        "mit_fpr_pct": 64.89,
+        "mit_tpr_pct": 63.65,
+        "equal_fpr_threshold": 0.8102
+      },
+      {
+        "tier": "Q2_Small",
+        "test_accounts": 755,
+        "churn_pct": 65.96,
+        "roc_auc": 0.598,
+        "raw_fpr_pct": 97.67,
+        "raw_tpr_pct": 98.59,
+        "mit_fpr_pct": 49.03,
+        "mit_tpr_pct": 61.85,
+        "equal_fpr_threshold": 0.7412
+      },
+      {
+        "tier": "Q3_Mid",
+        "test_accounts": 882,
+        "churn_pct": 55.67,
+        "roc_auc": 0.618,
+        "raw_fpr_pct": 75.19,
+        "raw_tpr_pct": 86.76,
+        "mit_fpr_pct": 55.75,
+        "mit_tpr_pct": 73.93,
+        "equal_fpr_threshold": 0.5808
+      },
+      {
+        "tier": "Q4_VIP",
+        "test_accounts": 1257,
+        "churn_pct": 30.63,
+        "roc_auc": 0.753,
+        "raw_fpr_pct": 23.28,
+        "raw_tpr_pct": 52.99,
+        "mit_fpr_pct": 50.11,
+        "mit_tpr_pct": 87.53,
+        "equal_fpr_threshold": 0.2217
+      }
+    ],
+    "by_geography": [
+      {
+        "geography": "United Kingdom",
+        "test_accounts": 3262,
+        "churn_pct": 52.61,
+        "roc_auc": 0.7306,
+        "fpr_pct": 55.3,
+        "tpr_pct": 86.48
+      },
+      {
+        "geography": "International (37)",
+        "test_accounts": 351,
+        "churn_pct": 53.85,
+        "roc_auc": 0.7797,
+        "fpr_pct": 49.38,
+        "tpr_pct": 88.89
+      }
+    ]
+  },
+  "explainability": {
+    "sample_size": 3613,
+    "baseline_roc_auc": 0.7346,
+    "gbt_used_features_count": 17,
+    "permutation_ranking": [
+      {
+        "feature": "invoice_count",
+        "roc_auc_drop": 0.05641
+      },
+      {
+        "feature": "recency_days",
+        "roc_auc_drop": 0.01455
+      },
+      {
+        "feature": "unique_skus",
+        "roc_auc_drop": 0.00549
+      },
+      {
+        "feature": "mean_interpurchase_days",
+        "roc_auc_drop": 0.00134
+      },
+      {
+        "feature": "tenure_days",
+        "roc_auc_drop": 0.00129
+      },
+      {
+        "feature": "avg_basket_skus",
+        "roc_auc_drop": 0.00095
+      },
+      {
+        "feature": "spend_last_60d_ratio",
+        "roc_auc_drop": 0.00083
+      },
+      {
+        "feature": "total_units",
+        "roc_auc_drop": 0.00033
+      },
+      {
+        "feature": "is_international",
+        "roc_auc_drop": 9e-05
+      },
+      {
+        "feature": "cancel_value_ratio",
+        "roc_auc_drop": 4e-05
+      },
+      {
+        "feature": "monetary_net_gbp",
+        "roc_auc_drop": 1e-05
+      },
+      {
+        "feature": "orders_last_30d",
+        "roc_auc_drop": 0.0
+      },
+      {
+        "feature": "cancel_invoice_count",
+        "roc_auc_drop": -9e-05
+      },
+      {
+        "feature": "avg_order_value",
+        "roc_auc_drop": -0.00024
+      },
+      {
+        "feature": "max_order_value",
+        "roc_auc_drop": -0.00025
+      },
+      {
+        "feature": "orders_last_60d",
+        "roc_auc_drop": -0.00026
+      },
+      {
+        "feature": "monetary_gross_gbp",
+        "roc_auc_drop": -0.00047
+      },
+      {
+        "feature": "avg_unit_price",
+        "roc_auc_drop": -0.00084
+      }
+    ],
+    "permutation_top12": [
+      {
+        "feature": "invoice_count",
+        "roc_auc_drop": 0.05641
+      },
+      {
+        "feature": "recency_days",
+        "roc_auc_drop": 0.01455
+      },
+      {
+        "feature": "unique_skus",
+        "roc_auc_drop": 0.00549
+      },
+      {
+        "feature": "mean_interpurchase_days",
+        "roc_auc_drop": 0.00134
+      },
+      {
+        "feature": "tenure_days",
+        "roc_auc_drop": 0.00129
+      },
+      {
+        "feature": "avg_basket_skus",
+        "roc_auc_drop": 0.00095
+      },
+      {
+        "feature": "spend_last_60d_ratio",
+        "roc_auc_drop": 0.00083
+      },
+      {
+        "feature": "total_units",
+        "roc_auc_drop": 0.00033
+      },
+      {
+        "feature": "is_international",
+        "roc_auc_drop": 9e-05
+      },
+      {
+        "feature": "cancel_value_ratio",
+        "roc_auc_drop": 4e-05
+      },
+      {
+        "feature": "monetary_net_gbp",
+        "roc_auc_drop": 1e-05
+      },
+      {
+        "feature": "orders_last_30d",
+        "roc_auc_drop": 0.0
+      }
+    ],
+    "real_vip_churn_case": {
+      "account_ref": "ACCT-4F2ED132",
+      "test_row_index": 3,
+      "spend_tier": "Q4_VIP",
+      "country": "United Kingdom",
+      "actual_repurchase_60d": 0,
+      "gbt_platt_repurchase_prob": 0.7052,
+      "gbt_platt_churn_prob": 0.2948,
+      "irls_repurchase_prob": 0.6062,
+      "irls_intercept": -0.4544,
+      "waterfall_top10": [
+        {
+          "feature": "invoice_count",
+          "raw_value": 5.0,
+          "log_odds": 0.8448
+        },
+        {
+          "feature": "orders_last_60d",
+          "raw_value": 2.0,
+          "log_odds": 0.3609
+        },
+        {
+          "feature": "tenure_days",
+          "raw_value": 303.58,
+          "log_odds": -0.213
+        },
+        {
+          "feature": "monetary_gross_gbp",
+          "raw_value": 948.25,
+          "log_odds": 0.2086
+        },
+        {
+          "feature": "orders_last_30d",
+          "raw_value": 2.0,
+          "log_odds": -0.2016
+        },
+        {
+          "feature": "total_units",
+          "raw_value": 439.0,
+          "log_odds": 0.198
+        },
+        {
+          "feature": "monetary_net_gbp",
+          "raw_value": 948.25,
+          "log_odds": 0.1038
+        },
+        {
+          "feature": "avg_order_value",
+          "raw_value": 189.65,
+          "log_odds": -0.0553
+        },
+        {
+          "feature": "recency_days",
+          "raw_value": 25.59,
+          "log_odds": -0.0474
+        },
+        {
+          "feature": "avg_basket_skus",
+          "raw_value": 5.6,
+          "log_odds": 0.0305
+        }
+      ],
+      "features": {
+        "recency_days": 25.5938,
+        "tenure_days": 303.5833,
+        "invoice_count": 5.0,
+        "monetary_net_gbp": 948.25,
+        "monetary_gross_gbp": 948.25,
+        "avg_order_value": 189.65,
+        "max_order_value": 335.8,
+        "total_units": 439.0,
+        "unique_skus": 24.0,
+        "avg_basket_skus": 5.6,
+        "avg_unit_price": 2.16,
+        "orders_last_30d": 2.0,
+        "orders_last_60d": 2.0,
+        "spend_last_60d_ratio": 0.3875,
+        "mean_interpurchase_days": 69.4974,
+        "cancel_invoice_count": 0.0,
+        "cancel_value_ratio": 0.0,
+        "is_international": 0.0
+      }
+    }
+  },
+  "ledger": {
+    "valid": true,
+    "rows": 63,
+    "head_hash": "43b8dedc41fcea4c0c093769ad44927fa83865f00a408110e57ff8a3c31919df"
+  },
+  "charts": [
+    "retail_erp_leakage_and_pnl.png",
+    "retail_conformal_and_shift.png",
+    "retail_equity_and_explain.png"
+  ]
+}

@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.tmp_pytest/
+*.egg-info/
+dist/
+build/
+data/raw/*.csv
+results/retail_erp_warehouse.sqlite
+.env

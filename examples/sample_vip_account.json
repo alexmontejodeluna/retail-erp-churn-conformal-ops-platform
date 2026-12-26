@@ -1,0 +1,23 @@
+{
+  "account_ref": "ACCT-4F2ED132",
+  "features": {
+    "recency_days": 25.5938,
+    "tenure_days": 303.5833,
+    "invoice_count": 5.0,
+    "monetary_net_gbp": 948.25,
+    "monetary_gross_gbp": 948.25,
+    "avg_order_value": 189.65,
+    "max_order_value": 335.8,
+    "total_units": 439.0,
+    "unique_skus": 24.0,
+    "avg_basket_skus": 5.6,
+    "avg_unit_price": 2.16,
+    "orders_last_30d": 2.0,
+    "orders_last_60d": 2.0,
+    "spend_last_60d_ratio": 0.3875,
+    "mean_interpurchase_days": 69.4974,
+    "cancel_invoice_count": 0.0,
+    "cancel_value_ratio": 0.0,
+    "is_international": 0.0
+  }
+}

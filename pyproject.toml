@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "retail-erp-churn-conformal-ops-platform"
+version = "1.0.0"
+description = "B2B/wholesale ERP repurchase & churn prediction, invoice-line quarantine auditing, full-table RFM leakage trap, Mondrian conformal prediction (90%), UK->International shift & CLV campaign ops on UCI #352 Online Retail (541,909 real ERP lines)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Alejandro Montejo de Luna" }]
+dependencies = [
+  "numpy>=1.26",
+  "pydantic>=2.6",
+  "fastapi>=0.110",
+  "uvicorn>=0.27",
+  "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "httpx>=0.27"]
+
+[project.scripts]
+retail-ai = "retail_erp_ai.cli.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
